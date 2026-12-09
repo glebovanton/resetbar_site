@@ -1,80 +1,24 @@
-# resetbar.by
+# Reset Classic Bar
 
-# Nuxt 3 Minimal Starter
+Static Next.js App Router site for https://resetbar.by, migrated from Nuxt 3.
+Reference: Exclusivebar commit `6232e5a`. Node and dependencies are pinned by
+`.nvmrc` and `package-lock.json`; Swiper 11.1.14 is retained from Resetbar.
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+## Local development
 
-## Setup
-
-Make sure to install the dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+```sh
+nvm install
+nvm use
+npm ci
+npm run check
 npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Development: http://localhost:4000. For the actual static output run `npm run
+preview` after `npm run build` (http://127.0.0.1:3000). `npm run prepare:domain`
+creates a static-only `dist-domain/` directory. No Node or PHP server is needed.
 
-Build the application for production:
+## Production deployment
 
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-Node v20.11.0
-npm 10.2.4
+See [deployment and QA](docs/MIGRATION.md). Keep deploy disabled until the
+actual FTP root has been confirmed and a backup of production taken.

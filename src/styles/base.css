@@ -1,0 +1,29 @@
+@font-face {
+  font-family: TTDrugs-Thin;
+  src: url('/fonts/TTDrugs-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --background: #232323; --dark: #161616; --gold: #b5894a; --text: #fff; }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; background: var(--background); }
+body { margin: 0; background: var(--background); color: var(--text); font-family: Roboto, sans-serif; font-size: 16px; font-weight: 100; line-height: 28px; text-align: center; overflow-x: hidden; }
+h1, h2, h3, h4, h5, h6, p, ul { margin: 0; }
+h1, h2, h3 { font-family: TTDrugs-Thin, sans-serif; font-weight: normal; }
+h1, h2 { font-size: 3.125rem; line-height: 4.063rem; }
+h2 { padding-bottom: 1rem; }
+h4 { font-size: 20px; line-height: 30px; font-weight: 300; }
+a { color: inherit; text-decoration: none; transition: color .25s ease; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid #d9a757; outline-offset: 3px; }
+ul { list-style: none; padding: 0; }
+img { max-width: 100%; }
+.container { width: 100%; margin-inline: auto; padding-inline: 15px; }
+@media (min-width: 576px) { .container { max-width: 540px; } }
+@media (min-width: 768px) { .container { max-width: 720px; } }
+@media (min-width: 992px) { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+@media (min-width: 320px) and (max-width: 640px) { h2 { font-size: 2.1rem; line-height: 3.5rem; } }
+.not-found { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }

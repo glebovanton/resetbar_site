@@ -1,11 +1,7 @@
-import { createConfigForNuxt } from '@nuxt/eslint-config/flat'
-
-// export default createConfigForNuxt({
-//     ignores: ["assets/libs/*", "node_modules", ".nuxt", "dist"]
-// })
-
-export default [
-    {
-        ignores: ["assets/libs/*", "node_modules", ".nuxt", "dist"]
-    }
-];
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
+export default defineConfig([
+  ...nextVitals, ...nextTypescript,
+  globalIgnores([".next/**", "out/**", "dist-domain/**", "next-env.d.ts", ".nuxt/**", ".output/**"]),
+]);

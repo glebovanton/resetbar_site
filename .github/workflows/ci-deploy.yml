@@ -1,0 +1,86 @@
+name: Build and deploy
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Deploy to confirmed Resetbar production FTP directory'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: resetbar-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: npm run verify:export
+      - run: python3 tests/ftps-ca-smoke.py
+      - run: npm run prepare:domain
+      - uses: actions/upload-artifact@v6
+        with:
+          name: resetbar-static
+          path: out/
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v6
+        with:
+          name: resetbar-domain
+          path: dist-domain/
+          include-hidden-files: true
+          retention-days: 14
+  deploy-domain:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_TARGET == 'domain-by' && ((github.event_name == 'workflow_dispatch' && inputs.deploy) || (github.event_name == 'push' && vars.AUTO_DEPLOY == 'true'))
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: resetbar-domain
+          path: dist-domain/
+      - name: Install FTPS client and trusted CA certificates
+        run: sudo apt-get update && sudo apt-get install -y lftp ca-certificates openssl
+      - name: Verify FTPS certificate chain
+        env:
+          FTP_HOST: ${{ vars.FTP_HOST }}
+        run: |
+          set -euo pipefail
+          bash scripts/prepare-ftps-ca.sh /etc/ssl/certs/ca-certificates.crt "$RUNNER_TEMP/resetbar-ftps-ca.pem"
+          printf 'FTPS_CA_FILE=%s\n' "$RUNNER_TEMP/resetbar-ftps-ca.pem" >> "$GITHUB_ENV"
+      - name: Deploy via verified explicit FTPS (no remote deletion)
+        env:
+          FTP_HOST: ${{ vars.FTP_HOST }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -s "$FTPS_CA_FILE"
+          test -n "$FTP_HOST" && test -n "$FTP_DIR" && test -n "$FTP_USER" && test -n "$FTP_PASSWORD"
+          [[ "$FTP_HOST" == s9.domain.by ]]
+          # Confirm a domain-specific directory; never deploy into a shared account root.
+          [[ "$FTP_DIR" =~ ^/([A-Za-z0-9._-]+/)*resetbar\.by(/[A-Za-z0-9._-]+)*/?$ ]]
+          [[ "$FTP_DIR" != *..* ]]
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "ftp://$FTP_HOST:21" -e "set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set ssl:verify-certificate yes; set ssl:check-hostname yes; set ssl:ca-file '$FTPS_CA_FILE'; set net:timeout 30; set net:max-retries 2; mirror -R --parallel=3 --no-perms dist-domain/ '$FTP_DIR'; bye"
+      - name: Smoke check website
+        run: python3 scripts/smoke-website.py

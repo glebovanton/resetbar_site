@@ -1,0 +1,37 @@
+.bgimg { display: flex; flex-direction: column; justify-content: center; background: #111111db; width: 100%; min-height: 400px; color: white; font-size: 25px; }
+.middle { display: flex; flex-direction: column; justify-content: center; align-content: center; text-align: center; }
+.count-wrap { min-height: 400px; }
+.count-wrap hr { margin: auto; width: 20%; }
+.count-wrap h6 { margin-block: 7.5px; font-size: inherit; font-weight: inherit; }
+.flip-clock { display: flex; justify-content: center; gap: 5px; }
+.flip-clock-piece { display: flex; flex-direction: column; }
+.flip-clock-piece b { background: linear-gradient(#222 50%, #393939 50%); color: #e59541; border-radius: 4px; padding: .23em .15em; min-width: 2.1em; font-weight: 100; font-size: 2em; line-height: 1.2; }
+.flip-clock-piece > span { font-size: 1rem; line-height: 1.5; }
+.presentation-section { width: 100%; font-family: TTDrugs-Thin, sans-serif; font-weight: 300; }
+.intro-image { display: flex; flex-direction: column; justify-content: end; height: 90vh; width: 100%; background: url('/images/label-image.webp') center / cover no-repeat; padding-bottom: 100px; }
+.main-title { font-family: TTDrugs-Thin, Roboto, sans-serif; font-size: 190px; letter-spacing: 47px; line-height: 190px; margin-bottom: 115px; }
+.main-title span { font-size: 270px; }
+.secondary-title { font-size: 35px; letter-spacing: 15px; }
+@media (max-width: 991px) { .main-title { font-size: 80px; line-height: 80px; letter-spacing: 20px; } .main-title span { font-size: 110px; } .secondary-title { font-size: 25px; line-height: 40px; letter-spacing: 10px; } }
+@media (max-width: 767px) { .main-title { font-size: 60px; line-height: 60px; letter-spacing: 15px; } .main-title span { font-size: 83px; } .secondary-title { font-size: 20px; line-height: 30px; letter-spacing: 10px; } }
+@media (max-width: 359px) { .main-title { font-size: 48px; letter-spacing: 11px; } .main-title span { font-size: 65px; } }
+.section { display: flex; justify-content: center; padding-block: .67em; }
+.deep-dark-bg { background: var(--dark); }
+.app-brief:nth-child(odd) .row { flex-direction: row-reverse; }
+.app-brief .container { max-width: none; }
+@media (min-width: 768px) { .app-brief .container { width: 750px; } }
+@media (min-width: 992px) { .app-brief .container { width: 970px; } }
+@media (min-width: 1200px) { .app-brief .container { width: 1170px; } }
+.app-brief .row { display: flex; flex-wrap: wrap; margin-inline: -15px; }
+.app-brief .col-sm-6 { position: relative; width: 100%; min-height: 1px; padding-inline: 15px; }
+@media (min-width: 576px) { .app-brief .col-sm-6 { flex: 0 0 50%; max-width: 50%; } }
+.app-brief .left-align { text-align: left; margin-bottom: 50px; }
+.app-brief h2 { margin-bottom: 20px; }
+.app-brief .left-align p { display: block; float: none; margin-top: 30px; text-align: center; }
+/* The untitled wine-tasting section is a continuation of the previous offer. */
+.app-brief .colored-line-left { float: none; margin-bottom: 10px; }
+.app-brief--untitled .row { align-items: center; }
+.app-brief--untitled .left-align { margin-bottom: 0; }
+.app-brief--untitled .left-align .offer-description { margin-top: 0; text-align: left; }
+@media (max-width: 575px) { .app-brief--untitled .left-align { margin-bottom: 24px; } }
+.section-image { height: 50vh; background-size: contain; background-repeat: no-repeat; background-position: center; }
