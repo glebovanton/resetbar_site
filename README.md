@@ -2,7 +2,7 @@
 
 Static Next.js App Router site for https://resetbar.by, migrated from Nuxt 3.
 Reference: Exclusivebar commit `6232e5a`. Node and dependencies are pinned by
-`.nvmrc` and `package-lock.json`; Swiper 11.1.14 is retained from Resetbar.
+`.nvmrc` and `package-lock.json`; the slider uses native scrolling.
 
 ## Local development
 
