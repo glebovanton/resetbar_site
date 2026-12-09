@@ -15,4 +15,11 @@ try:
         raise AssertionError("Unknown URL must not return success")
 except HTTPError as error:
     assert error.code == 404, error.code
+images = ["images/label-image.webp"]
+images += [f"images/presentation/offer{i}.webp" for i in range(1, 11)]
+images += [f"images/presentation/presentation{i}.webp" for i in range(1, 7)]
+for image in images:
+    with urlopen(f"{BASE}/{image}", timeout=30) as response:
+        assert response.status == 200, image
+        assert response.headers.get_content_type() == "image/webp", image
 print("Resetbar live smoke checks OK")
