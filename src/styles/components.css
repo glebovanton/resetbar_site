@@ -1,4 +1,4 @@
-.standard-button { background: var(--gold); color: #fff; padding: 16px; margin: 5px; border: 0; border-radius: 4px; font-size: 18px; font-weight: 400; }
+.standard-button { background: var(--gold); color: #161616; padding: 16px; margin: 5px; border: 0; border-radius: 4px; font-size: 18px; font-weight: 400; }
 .call-us { min-width: 210px; display: flex; justify-content: center; align-self: center; align-items: center; gap: 8px; }
 .button-shadow-anim { animation: button-shadow-anim 3s ease-in-out infinite; }
 @keyframes button-shadow-anim { 0%, 100% { box-shadow: 0 0 10px #000; } 50% { box-shadow: none; } }
@@ -17,7 +17,7 @@
 .cocktails-column { display: flex; flex-direction: column; justify-content: space-between; width: 50%; }
 .cocktails-column .feature { min-height: 180px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; height: 50%; }
 .color-round { width: 55px; height: 55px; border-radius: 50%; margin: 15px; }
-.feature-details .title { color: var(--gold); }
+.feature-details .title { color: var(--gold); font-family: inherit; font-size: 20px; line-height: 30px; font-weight: 300; }
 @media (max-width: 1199px) { .cocktails-row { flex-direction: column; } .cocktails-column, .feature-details { width: 100%; } }
 .bar-slider { position: relative; min-width: 0; }
 .slide-button { display: flex; flex-direction: column; background: transparent; padding: 0; width: 100%; min-width: 0; border: 0; text-align: center; }
@@ -45,7 +45,7 @@
 .footer .container { display: flex; flex-direction: column; justify-content: space-between; }
 .footer .social-icons { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 30px; margin-bottom: 10px; border-bottom: 1px solid #111; padding-bottom: 20px; }
 .footer .social-icons li { display: flex; justify-content: center; margin: 5px; }
-.footer .social-icons a { font-size: 30px; color: #636363; }
+.footer .social-icons a { font-size: 30px; color: #999999; display: grid; place-items: center; min-width: 44px; min-height: 44px; }
 .footer .social-icons a:hover { color: var(--gold); }
 .footer .copyright { font-size: 10px; padding-top: 10px; margin-bottom: 20px; }
 @media (max-width: 480px) { .footer .social-icons a { font-size: 20px; } }
