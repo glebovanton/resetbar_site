@@ -3,7 +3,7 @@ from urllib.request import urlopen
 from urllib.error import HTTPError
 
 BASE = "https://resetbar.by"
-for path, marker in [("/", "RESET CLASSIC BAR"), ("/robots.txt", "Disallow: /admin"), ("/sitemap.xml", "https://resetbar.by/"), ("/admin/", "noindex")]:
+for path, marker in [("/", "RESET CLASSIC BAR"), ("/robots.txt", "Sitemap: https://resetbar.by/sitemap.xml"), ("/sitemap.xml", "https://resetbar.by/")]:
     with urlopen(BASE + path, timeout=30) as response:
         body = response.read().decode("utf-8")
         assert response.status == 200 and marker in body, path

@@ -5,7 +5,6 @@
 - 17 optimized WebP images.
 - Development banner and countdown removed.
 - SEO and verification files preserved.
-- Empty /admin/ page remains noindex.
 
 ## GitHub Actions
 
