@@ -38,7 +38,7 @@ jobs:
           name: resetbar-domain
           path: dist-domain/
           include-hidden-files: true
-          retention-days: 14
+          retention-days: 1
   deploy-domain:
     needs: build
     if: github.ref == 'refs/heads/main' && vars.DEPLOY_TARGET == 'domain-by' && ((github.event_name == 'workflow_dispatch' && inputs.deploy) || (github.event_name == 'push' && vars.AUTO_DEPLOY == 'true'))
