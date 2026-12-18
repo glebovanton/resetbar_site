@@ -35,12 +35,6 @@ jobs:
       - run: npm run prepare:domain
       - uses: actions/upload-artifact@v6
         with:
-          name: resetbar-static
-          path: out/
-          include-hidden-files: true
-          retention-days: 14
-      - uses: actions/upload-artifact@v6
-        with:
           name: resetbar-domain
           path: dist-domain/
           include-hidden-files: true
